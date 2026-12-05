@@ -12,7 +12,7 @@ about 50.
 
 | Part | Description |
 | --- | --- |
-| T base | Two 30×60 aluminium extrusions (Motedis type B, slot 8) standing on edge (60 tall): a 650 crossbar and a 350 stem butting against the middle of it. Two 60×60 angle brackets at the junction. |
+| T base | Two 30×60 aluminium extrusions (Motedis 30×60L I-type, slot 6, round Ø4.9 core holes for M6) standing on edge (60 tall): a 650 crossbar and a 350 stem butting against the middle of it. Two 60×60 angle brackets at the junction. |
 | Feet | Three ball-joint levelling feet ("Pied 40", M8 × 80 threaded rod, Motedis series 15 PA), one at each end of the T, in the bottom slot. Screwed in fully they raise the extrusions about 50; adjustable. |
 | Azimuth support | 95 × 70 × 9.5 plate on top of the stem, at the middle of the stem (175 from the crossbar). Four 30×30 blocks (type B, slot 8), about 30 long, two on each side of the stem under the plate, held with 90° brackets and hammer T-nuts, so they can be moved. |
 | Azimuth bearing | "95x70 turntable" case: two 95 × 70 × 9.5 plates with an axial thrust ball bearing between them (heights 60–79). |
@@ -378,15 +378,18 @@ extrusion, and is one module of the slot-cover chain there.
 
 [`cad/extrusion-end-caps.solidcraft`](../cad/extrusion-end-caps.solidcraft), STLs
 next to it: `end-cap-45x90.stl`, `end-cap-30x60.stl`, and `-notched` versions.
-Sizes from the Motedis STEP models (45×90L B-type slot 10, 30×60 B-type slot 8).
+Sizes from the Motedis STEP models (45×90L B-type slot 10; 30×60L I-type slot 6,
+ref. 019598).
 
 - A 3 plate the size of the profile, corners R2, visible edges chamfered 0.8,
   and two hollow pins that push into the profile's two core holes (45×90: 45
-  apart, lands Ø10.0; 30×60: 30 apart, lands Ø7.3).
-- Each pin is split into four prongs (slits 1.2 / 1.0 wide, 9 long) and is 0.1
-  over the lands, with a ridge 0.45 over them near the tip (45° both sides), so it
-  clicks in and holds. Pins 9 long.
-- Notched version: openings at every slot mouth (45×90: 12 × 15; 30×60: 10 × 9),
+  apart, eight lands Ø10.0; 30×60L: 30 apart, round Ø4.9).
+- Each pin is split into prongs (slits 9 long), with a ridge near the tip (45°
+  both sides) so it clicks in and holds. Pins 9 long.
+  - 45×90: Ø10.2, ridge Ø10.9, hollow Ø6, four prongs (slits 1.2 along the axes).
+  - 30×60L: Ø4.8 (0.1 under the hole), ridge Ø5.2, hollow Ø2, two prongs (one
+    0.8 slit).
+- Notched version: openings at every slot mouth (45×90: 12 × 15; 30×60L: 10 × 9),
   for ends where a cable leaves a slot. Unsuppress `Cable notches at the slot ends
   (variant)` in the design.
 - Printed on the visible face, pins up, no supports. 45×90 about 17 g, 30×60
