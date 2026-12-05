@@ -8,6 +8,15 @@ model of the mount, the electronics schematic and PCB, a board test sketch, and 
 mount firmware (a hardware-independent core, its ESP32 layer, and a simulator that runs
 the core on a PC), and the phone app. The ESP32 firmware is not tested on the board yet.
 
+<p>
+  <img src="app/screenshots/sky.png" width="200" alt="Phone app, Sky tab: the sky chart with the telescope on M 31, tracking">
+  <img src="app/screenshots/object.png" width="200" alt="Phone app: M 31's sheet with its picture and goto buttons">
+  <img src="app/screenshots/control.png" width="200" alt="Phone app, Control tab: joystick, Stop, tracking and alignment">
+</p>
+
+The phone app, in the simulator: sky chart, an object's sheet, manual control.
+More in [`app/`](app/).
+
 ## Contents
 
 | Path | What it is |

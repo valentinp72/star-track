@@ -6,6 +6,16 @@ with Safari's *Share → Add to Home Screen*, so it opens full screen like an ap
 It speaks the protocol of [`docs/protocol.md`](../docs/protocol.md) on a
 WebSocket at `/ws`. Design choices: [Phone interface](../docs/architecture.md#phone-interface).
 
+<p>
+  <img src="screenshots/sky.png" width="200" alt="Sky tab: the sky chart with the telescope on M 31, tracking">
+  <img src="screenshots/objects.png" width="200" alt="Objects tab: the objects up now, with their altitudes">
+  <img src="screenshots/object.png" width="200" alt="M 31's sheet: picture, summary and goto buttons">
+  <img src="screenshots/control.png" width="200" alt="Control tab: joystick, speed, Stop, tracking and alignment">
+</p>
+
+Sky, Objects, an object's sheet and Control, in the simulator at iPhone size
+(dark appearance).
+
 Status: complete for the mount's protocol: the connection and the mount's
 status, the catalogue with goto and tracking (Moon and planets by position
 tables), solar mode, sites (saved on the phone), the joystick with Stop,
@@ -76,6 +86,7 @@ Without the development server, the simulator serves the last build at
 | `src/lib/sites.svelte.js` | Sites saved on the phone, by name. |
 | `public/` | Files copied as they are: the web manifest and the icons. |
 | `icons/icon.svg` | The icon's source. `public/apple-touch-icon.png` (180 px, iOS) and `icon-192.png` (the manifest) are renderings of it. |
+| `screenshots/` | The pictures above, taken from the simulator. |
 | `scripts/size.mjs` | The size check of `npm run size`. |
 | `scripts/build-pictures.mjs` | The object pictures (`public/img/`) and `src/data/pictures.json`: see [`src/data/README.md`](src/data/README.md). |
 
