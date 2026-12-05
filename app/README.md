@@ -88,8 +88,10 @@ Without the development server, the simulator serves the last build at
   it. When the app comes back to the foreground it checks the link, reconnects if
   needed and sends its clock again.
 - The home-screen app keeps its own storage, apart from Safari's.
-- In the home-screen app (status bar `black-translucent`), iOS 26 blurs a band
-  about 24 px below the status bar, which Safari's tab does not. `src/app.css`
-  moves everything under the top safe area down by that much, in standalone mode
-  only. iOS reads the status bar style when the icon is added: re-add the icon
-  after changing it.
+- In the home-screen app, iOS 26 and later blur a band at the top of the screen
+  (see [ios-pwa-top-blur](https://github.com/rexdotsh/ios-pwa-top-blur)). The
+  band goes away when the page starts below the status bar (style `default`,
+  not `black-translucent`) and a fixed, full-width box with a background colour
+  covers the top edge: `src/app.css` adds an invisible 12 px strip there, in
+  standalone mode only. iOS reads the status bar style when the icon is added:
+  re-add the icon after changing it.

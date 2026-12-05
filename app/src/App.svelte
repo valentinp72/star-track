@@ -88,6 +88,7 @@
       {/each}
     </Tabbar>
   </Page>
+  <div class="top-edge bg-ios-light-surface dark:bg-ios-dark-surface" aria-hidden="true"></div>
   <SolarDialog {mount} bind:request={solarRequest} />
   <Messages />
   {#if appearance.night}
