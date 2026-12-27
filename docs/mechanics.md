@@ -144,6 +144,50 @@ Thread-locker on the set screws keeps them from loosening.
   above the upper bearing. Altitude: flush with the tube-side holder, sticking out
   about 16 on the pulley side, through the pulley's bore.
 
+### Belt tensioner
+
+Status: designed, to be drawn in SolidCraft (`cad/belt-tensioner.solidcraft`), then
+printed and tested. The dimensions below come from a draft checked for collisions
+against the model of the mount.
+
+![From below: belt slack, belt tight; the parts](../cad/belt-tensioner.png)
+
+Frees the azimuth belt for transport without moving the motor. No spring; every new
+part is printed. The two spans of the belt form a V, open toward the 250-tooth pulley.
+A carriage slides along its middle, under the motor plate, with a roller outside each
+span: toward the big pulley it pinches both spans, toward the motor it frees them.
+
+- The motor is bolted once, about 2.7 closer to the axis than the taut position (149.7
+  instead of 152.4): 4.0 of slack in the belt. The carriage takes it up in 23 of
+  travel; each roller then presses its span in by 11.
+- Computed forces: each roller carries 0.37 × the belt tension, and the carriage is
+  pushed toward the motor with the same 0.37 ×: about 11 N for a tension of 30 N.
+- Clearances in the draft: 7.7 above the T (as the motor pulley's hub), 3.4 from the
+  big pulley when tight, 1.4 between the belt and the fixed parts.
+- First setting: loosen the motor spacer, wedge the carriage about 3.5 from the big
+  pulley, pull the motor outward until the belt is tight, tighten the spacer. One
+  notch is left to tighten more.
+- PETG, about 30 g in all, no supports.
+
+Dimensions. x from the azimuth axis toward the motor, y across, z in the axes of the
+assembly's *Azimuth drive* component (where x is reversed): underside of the motor plate
+at z 89.5, belt from 79.5 to 85.5, top of the T at 62.8.
+
+| Part | Dimensions |
+| --- | --- |
+| Rail | x 90 to 134, z 77.5 to 89.5, against the plate. Outline, half widths: 8 from z 77.5 to 81.5, 45° flanks to 5 at 84.5, 5 up to 89.5. Three Ø3.4 holes on the centre line at x 97.7, 107.7, 117.7 (the plate-to-spacer screws), Ø6.4 counterbores from below that leave 4: M3 × 12 instead of M3 × 8. Underside: V grooves across, every 2, 0.7 deep, 1.4 wide, one of them at x 96.4. Printed plate side down. |
+| Carriage: body | x from −9 to +17 around the rollers' axis, half width 12, z 70.5 to 88.9. Channel: the rail's outline grown by 0.25 on every face, its floor at z 77.2. Rollers' axis at x 96.4 tight, 119.4 slack. Printed on its floor. |
+| Carriage: arms | 14 wide, z 70.5 to 77.2, out to y ±34, ends rounded R7. On each: a Ø11 boss up to z 77.6, then a Ø8 pin up to 89.8, split by a 1.8 slot from z 80 up, with a ridge 0.4 high at z 87.7 to 88.7 (sloped both sides). |
+| Carriage: wedge slot | Right through in y, x +7.5 to +16.5 from the rollers' axis. Top at z 78.4. Floor at z 74.3 on the centre line, sloping 1:12 (lower toward the handle's side). |
+| Roller (two) | Bore Ø8.5, body Ø16, flanges Ø20, z 77.8 to 87.4. Flange rims 0.4; the lower one slopes to the body over 0.8, the upper one at 45° over 2. |
+| Wedge | 8.5 wide (x +7.75 to +16.25), y −19 to +27, top at z 77.5, underside on the slot's floor: 3.2 thick on the centre line, 1:12. On top, ridges along y every 2, 0.6 high, 1.2 wide, up to y +14, in line with the rail's grooves. Handle: y +27 to +38, z 70.5 to 77.5, Ø3.2 hole for a cord. Printed on its side. |
+
+- The wedge presses the carriage's 45° faces onto the rail's flanks, which takes out the
+  play. Its ridges mesh with the grooves, so the carriage cannot creep back. One notch is
+  0.74 of belt length.
+- The carriage goes on the rail from the axis side, with the head off the base. Then the
+  wedge holds it there; on the base, the big pulley and the motor pulley keep it on.
+
 ### Battery
 
 - LiFePO4 12.8 V 6 Ah. Sizes vary. The model uses 151 × 65 × 95, the usual size of
@@ -453,6 +497,8 @@ Three pieces:
 - The azimuth pulley stays bolted to the base. Before lifting the head, slide the
   azimuth motor spacer toward the axis and lift the belt off the 250-tooth
   pulley; it stays on the motor pulley. The altitude belt keeps its tension.
+  With the [belt tensioner](#belt-tensioner), pull its wedge and slide the carriage
+  toward the motor instead; the spacer stays bolted.
 - Re-assembly does not need to be precise: the star alignment at the start of each
   session absorbs small shifts.
 - The battery travels on the head, so nothing has to be plugged in between the
