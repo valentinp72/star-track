@@ -42,12 +42,15 @@ calculations, so tracking continues when the phone is locked or disconnected.
   `http://192.168.4.1`, optionally an mDNS name), installed with Safari's
   *Add to Home Screen*. No App Store account and no 7-day re-signing (unlike
   AltStore or free provisioning, used in `v2`).
-- Plain HTTP. On iOS Safari, the Geolocation API and service workers require a
-  secure context, so they are not available. Neither is needed:
+- Plain HTTP. On iOS Safari, the Geolocation API, service workers and the compass
+  (`deviceorientation`) require a secure context, so they are not available. None is
+  needed:
   - time: the phone sends its clock (`Date.now()`) on each connection;
   - location: saved sites or manual entry; town-level accuracy is enough because
     the star alignment absorbs location errors;
-  - offline use: the app is always loaded from the mount itself.
+  - offline use: the app is always loaded from the mount itself;
+  - compass: the app shows where to look from the Moon or a bright star, and the
+    bearing to use in the iPhone's Compass app.
 - Astronomy in the web app: [Astronomy Engine](https://github.com/cosinekitty/astronomy)
   (MIT licence, about 1′ accuracy) for Sun, Moon, planets and precession, plus a
   static catalogue (Messier, bright NGC objects, named stars).

@@ -7,7 +7,7 @@ const utc = Date.UTC(2026, 10, 21, 21, 0, 0);
 
 describe('alignment stars', () => {
   it('suggests bright stars at a useful altitude', () => {
-    const c = candidates(utc, site);
+    const c = candidates(utc, site).filter((x) => !x.rough);
     expect(c.length).toBeGreaterThan(5);
     for (const x of c) {
       expect(x.alt).toBeGreaterThanOrEqual(MIN_ALT);
@@ -23,6 +23,15 @@ describe('alignment stars', () => {
     expect(next[0].minSep).toBeGreaterThan(60);
     expect(next[0].altDiff).toBeGreaterThan(10); // at another height, for the altitude index
     expect(separation(next[0].ra, next[0].dec, first.ra, first.dec)).toBeCloseTo(next[0].minSep, 6);
+  });
+
+  it('offers the Moon, after the stars', () => {
+    const moons = candidates(utc, site).filter((x) => x.o.body === 'Moon');
+    expect(moons.length).toBe(1);
+    expect(moons[0].rough).toBe(true);
+    expect(candidates(utc, site).at(-1).o.body).toBe('Moon');
+    // Down at 21:00 UTC on 2026-12-09 (new Moon): not offered.
+    expect(candidates(Date.UTC(2026, 11, 9, 21), site).some((x) => x.o.body === 'Moon')).toBe(false);
   });
 
   it('says where to look', () => {

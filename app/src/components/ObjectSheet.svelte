@@ -2,6 +2,9 @@
 <script>
   import { untrack } from 'svelte';
   import { Sheet, Block, BlockTitle, Button, List, ListItem, Link } from 'konsta/svelte';
+  import FinderPopup from './FinderPopup.svelte';
+  import { whereToLook } from '../lib/align.js';
+  import { fromLandmark, landmark } from '../lib/find.js';
   import { apparent, bodyMagnitude, horizon, riseSet, separation, sun as sunAt } from '../lib/sky.js';
   import { formatAz, formatDec, formatDeg, formatRa, formatTime } from '../lib/format.js';
   import { explain } from '../lib/errors.js';
@@ -14,6 +17,7 @@
   let { mount, targets, obj = $bindable(null), askSolar } = $props();
 
   let busy = $state(false);
+  let finderOpen = $state(false);
 
   const st = $derived(mount.status);
   const site = $derived(mount.site);
@@ -36,6 +40,7 @@
     const p = apparent(obj, now, site);
     return { ...p, ...horizon(p.ra, p.dec, now, site) };
   });
+  const mark = $derived(pos && pos.alt > 0 && !isSun ? landmark(obj, pos, now, site) : null);
   // Rise and set: once per object (the search is slower).
   const times = $derived.by(() => {
     if (!obj || !site) return null;
@@ -92,6 +97,17 @@
     </div>
 
     <div class="max-h-[55vh] overflow-auto">
+      {#if pos && pos.alt > 0 && !isSun}
+        <List strong inset class="mt-4! mb-0!">
+          <ListItem
+            link
+            title="Where to look"
+            subtitle={whereToLook(pos.alt, pos.az)}
+            footer={mark ? fromLandmark(pos, mark) : ''}
+            onClick={() => (finderOpen = true)}
+          />
+        </List>
+      {/if}
       {#if extra?.img}
         <figure class="mx-4 mt-4">
           <img
@@ -164,3 +180,5 @@
     </Block>
   {/if}
 </Sheet>
+
+<FinderPopup {mount} {obj} bind:opened={finderOpen} />

@@ -23,6 +23,9 @@ export function explain(e) {
     case 'sun':
       return `Too close to the Sun: ${msg}.`;
     case 'align_mismatch':
+      // The first star: only its altitude can be checked.
+      if (/the tube reads/.test(msg))
+        return `${msg.replace(/:.*$/, '')}. Check that it is centred. If it is, the tube was too far from level at power-on: level it, then Setup → Mount settings → "The tube is level now".`;
       return `This star does not fit the earlier ones: ${msg}.`;
     case 'timeout':
       return 'The mount did not answer.';

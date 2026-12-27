@@ -21,9 +21,12 @@ body,
 
 /* Konsta gives the app `min-height: 100vh`. In the home-screen app, with the
    `default` status bar, 100vh is the whole screen while the page starts below
-   the status bar: the page could scroll by the status bar's height. */
+   the status bar: the page could scroll by the status bar's height. With an icon
+   that still has the `black-translucent` style (safe area above 0), the page may be
+   shorter than the screen by that height instead, which lifts the tab bar: 100vh
+   then stretches it. */
 .k-app {
-  min-height: 100%;
+  min-height: min(100vh, calc(100% + env(safe-area-inset-top, 0px)));
 }
 
 /* Home-screen app only: iOS 26 and later blur a band at the top of the screen
@@ -51,9 +54,12 @@ body,
     -webkit-background-clip: text;
     background-clip: text;
   }
-  /* Konsta puts at least 16 px above the navigation bar's row. */
+  /* Konsta puts at least 16 px above the navigation bar's row. Here only the
+     status bar's height, when the page starts behind it: an icon added before the
+     `default` status bar style keeps `black-translucent` until it is added again.
+     With `default` the safe area is 0. */
   .k-navbar {
-    padding-top: 0;
+    padding-top: var(--k-safe-area-top);
   }
 }
 
