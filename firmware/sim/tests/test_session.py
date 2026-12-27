@@ -300,6 +300,31 @@ def table(s):
         t = s.ok("sim_truth")
         worst = max(worst, separation(t["ra"], t["dec"], *pos(t["utc"])))
     check("track_table follows a moving object within 1'", worst < 1 / 60, "worst " + arcmin(worst))
+
+    # The joystick's nudge stays with its object: kept by a renewed table, dropped
+    # by a table for another one.
+    for _ in range(20):
+        s.send({"cmd": "jog", "x": 0.7, "y": 0})
+        s.run(0.1)
+    s.run(5)
+    t = s.ok("sim_truth")
+    nudged = separation(t["ra"], t["dec"], *pos(t["utc"]))
+    s.ok("track_table", points=points)
+    s.run(30)
+    t = s.ok("sim_truth")
+    kept = separation(t["ra"], t["dec"], *pos(t["utc"]))
+    check("a renewed table keeps the nudge", nudged > 0.5 and abs(kept - nudged) < 0.05, f"{nudged:.2f}°, {kept:.2f}°")
+    other = [[u, ra + 2, dec + 10] for u, ra, dec in points]
+    r = s.ok("track_table", points=other)
+    check("a table for another object is a new goto", s.status()["mode"] == "goto" and r["eta"] > 1, f"eta {r['eta']}")
+    s.wait_mode("tracking", 120)
+    t = s.ok("sim_truth")
+    ra, dec = pos(t["utc"])
+    err = separation(t["ra"], t["dec"], ra + 2, dec + 10)
+    check("and does not keep the nudge", err < 1 / 60, arcmin(err))
+    s.ok("track_table", points=points)
+    s.wait_mode("tracking", 120)
+
     s.run(3 * 3600)
     check("tracking stops at the end of the table", s.status()["mode"] == "idle")
     check("a warning is logged", any("table" in m["msg"] for m in s.logs))

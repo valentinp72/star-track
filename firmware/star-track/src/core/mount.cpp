@@ -20,6 +20,9 @@ constexpr double kAlignToleranceDeg = 2.0;
 // of error become arcminutes of azimuth), so a sync or an axis reset there would
 // spoil the rest of the sky.
 constexpr double kZenithLimitDeg = 75.0;
+// A new position table that starts this close to the target now continues it (the
+// app renews a table before it ends); further away, it is another object.
+constexpr double kSameTargetDeg = 0.5;
 
 // Flash records. Changing a struct changes its size, so an old record is ignored.
 struct StateRecord {
@@ -1100,12 +1103,16 @@ bool Mount::cmdTrackTable(JsonObjectConst cmd, JsonObject r) {
     align_.toAxis(alt, az, axAlt, axAz);
     if (!sunAllows(alt, az, axAlt, axAz)) return false;
   }
-  bool replace = target_.kind == Target::Table && (mode_ == Mode::Tracking || mode_ == Mode::Manual);
+  double ra0, dec0, ra1, dec1;
+  bool replace = target_.kind == Target::Table && (mode_ == Mode::Tracking || mode_ == Mode::Manual) &&
+                 targetRadec(now(), ra0, dec0);
   memcpy(target_.table, tmp, sizeof(TablePoint) * n);
   target_.tableN = n;
   // Table times are UTC; targetRadec() takes the monotonic clock.
   for (int i = 0; i < n; i++) target_.table[i].utc -= utcOffset_;
   target_.kind = Target::Table;
+  replace = replace && targetRadec(now(), ra1, dec1) &&
+            separationDeg(vecFromAltaz(dec0, ra0 * 15), vecFromAltaz(dec1, ra1 * 15)) < kSameTargetDeg;
   double alt, az;
   targetHorizon(now(), alt, az);
   if (!replace) {

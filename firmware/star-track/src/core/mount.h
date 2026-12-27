@@ -22,7 +22,7 @@ const char *modeName(Mode m);
 class Mount {
  public:
   static constexpr int kProto = 1;
-  static constexpr const char *kFirmwareVersion = "0.3.2";
+  static constexpr const char *kFirmwareVersion = "0.3.3";
   static constexpr int kMaxMessage = 4096;
   static constexpr int kMaxClients = 8;
   static constexpr int kMaxTablePoints = 64;

@@ -324,7 +324,9 @@ Engine (topocentric, apparent, of date); the mount has no planet or Moon theory.
   then converts to alt/az as for a fixed target.
 - It then behaves as `goto` with `track: true`. After the last point, tracking stops,
   as for a target that sets. The app sends a new table before then (it can do so
-  while tracking; the new table replaces the old one without a new slew).
+  while tracking; the new table replaces the old one without a new slew, and a jog's
+  offset is kept). A table more than 0.5° from the target now is another object: a
+  new goto.
 
 ### align_add
 
@@ -347,7 +349,8 @@ The user centres a star with the joystick, then the app sends what it is:
     the tube is square to the azimuth axis. Not 0 when the tube was not level at
     power-on.
 - One star: an azimuth offset, and the index from the star's altitude, assuming a
-  level base.
+  level base. Enough to track that object roughly: on the Moon alone with a base
+  tilted by 1° to 2°, up to 0.5° off after an hour in the simulator.
 - Two stars or more: the index (within ±10°) and the rotation (Horn's quaternion
   method) that fit the stars best. Two stars fit exactly; a third shows the
   error. `rms` is the residual in degrees (with three stars or more).
